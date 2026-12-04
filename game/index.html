@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurelia Drift — a survey expedition</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="sky" aria-label="Aurelia Drift game view"></canvas>
+
+<header class="hud hud-top">
+  <div class="brand">
+    <span class="brand-mark">AURELIA DRIFT</span>
+    <span class="brand-sub">survey skiff Kestrel · the Aurelia Reach</span>
+  </div>
+  <div class="meters" role="status">
+    <div class="meter"><span class="meter-label">Fuel</span><span class="meter-bar"><span id="fuelFill"></span></span><span class="meter-value" id="fuelValue">100</span></div>
+    <div class="meter"><span class="meter-label">Ore</span><span class="meter-value" id="oreValue">0</span></div>
+    <div class="meter"><span class="meter-label">Credits</span><span class="meter-value" id="creditValue">50</span></div>
+    <div class="meter"><span class="meter-label">Sol</span><span class="meter-value" id="solValue">1</span></div>
+    <div class="meter"><span class="meter-label">Charted</span><span class="meter-value" id="chartValue">0 / 8</span></div>
+  </div>
+</header>
+
+<aside class="hud hud-objectives" aria-label="Mission objectives">
+  <h2>Expedition</h2>
+  <p id="objectiveText">Chart all 8 worlds of the Reach, then bring Kestrel home to Haven Ring before Sol 40.</p>
+  <p class="hint" id="contextHint">Thrust with WASD or arrows. Click open space to set a course. Space scans. E surveys a world up close.</p>
+</aside>
+
+<aside class="hud hud-log" aria-label="Discovery log">
+  <h2>Discovery log</h2>
+  <ol id="logList"></ol>
+</aside>
+
+<canvas id="chart" class="hud hud-chart" width="220" height="145" aria-label="Chart of the Reach — click to set a course"></canvas>
+
+<div class="hud hud-actions">
+  <button id="scanButton" type="button">Scan <span class="key">Space</span></button>
+  <button id="surveyButton" type="button">Survey <span class="key">E</span></button>
+  <button id="dockButton" type="button">Dock / trade <span class="key">R</span></button>
+  <button id="towButton" type="button">Call a tow <span class="key">T</span></button>
+</div>
+
+<div class="banner" id="banner" hidden></div>
+<div class="endcard" id="endcard" hidden>
+  <h2 id="endTitle">The Reach is charted</h2>
+  <p id="endText"></p>
+  <button id="againButton" type="button">Fly again</button>
+</div>
+
+<noscript><p class="noscript">Aurelia Drift needs JavaScript to fly.</p></noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

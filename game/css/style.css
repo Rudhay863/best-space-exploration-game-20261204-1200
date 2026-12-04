@@ -1,0 +1,281 @@
+/* Hallmark stamp: Aurelia Drift HUD · theme: deep-space survey console · genre: playful · signature: the live star chart with the discovery log beside it */
+:root {
+  --ink: #e8eef4;
+  --ink-dim: #9fb0bd;
+  --panel: rgba(8, 18, 28, 0.82);
+  --panel-line: rgba(140, 190, 220, 0.28);
+  --signal: #ffb454;
+  --signal-ink: #1a1206;
+  --scan: #59d6c9;
+  --danger: #ff6b5e;
+  --font-body: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --radius: 10px;
+  --gap: 12px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background: #04070c;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+#sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #04070c;
+}
+
+.hud {
+  position: fixed;
+  z-index: 5;
+  background: var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: var(--radius);
+  backdrop-filter: blur(3px);
+}
+
+.hud-top {
+  top: var(--gap);
+  left: var(--gap);
+  right: var(--gap);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 14px;
+}
+
+.brand-mark {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+.brand-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+
+.meters {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.meter {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.meter-label {
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+
+.meter-value {
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.meter-bar {
+  width: 110px;
+  height: 9px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.meter-bar span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--signal);
+  transition: width 160ms linear;
+}
+
+.meter-bar span.low { background: var(--danger); }
+
+.hud-objectives {
+  top: 86px;
+  left: var(--gap);
+  width: 248px;
+  padding: 12px 14px;
+}
+
+.hud-objectives h2, .hud-log h2 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-dim);
+}
+
+.hud-objectives p { margin: 0 0 8px; }
+.hud-objectives p:last-child { margin-bottom: 0; }
+
+.hint { font-size: 13px; color: var(--ink-dim); }
+
+.hud-log {
+  top: 86px;
+  right: var(--gap);
+  width: 320px;
+  max-height: 46vh;
+  overflow-y: auto;
+  padding: 12px 14px;
+}
+
+.hud-log ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hud-log li {
+  padding: 7px 0;
+  border-top: 1px solid rgba(140, 190, 220, 0.16);
+  font-size: 13px;
+}
+
+.hud-log li:first-child { border-top: 0; padding-top: 0; }
+
+.hud-log .log-sol {
+  display: block;
+  font-size: 11px;
+  color: var(--scan);
+}
+
+.hud-chart {
+  left: var(--gap);
+  bottom: var(--gap);
+  width: 220px;
+  height: 145px;
+  cursor: crosshair;
+}
+
+.hud-actions {
+  left: 50%;
+  bottom: var(--gap);
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+}
+
+.hud-actions button, .endcard button {
+  appearance: none;
+  border: 1px solid var(--panel-line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 13px;
+  cursor: pointer;
+}
+
+.hud-actions button:hover, .endcard button:hover { background: rgba(255, 255, 255, 0.14); }
+
+.hud-actions button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.hud-actions button.primary {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--signal-ink);
+}
+
+.hud-actions button:focus-visible, .endcard button:focus-visible {
+  outline: 2px solid var(--scan);
+  outline-offset: 2px;
+}
+
+.key {
+  font-size: 11px;
+  color: var(--ink-dim);
+  border: 1px solid var(--panel-line);
+  border-radius: 4px;
+  padding: 1px 5px;
+  margin-left: 4px;
+}
+
+button.primary .key { color: var(--signal-ink); border-color: rgba(0, 0, 0, 0.35); }
+
+.banner {
+  position: fixed;
+  z-index: 8;
+  top: 96px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 560px;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--signal);
+  background: rgba(26, 18, 6, 0.92);
+  color: var(--ink);
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.banner small {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-dim);
+}
+
+.endcard {
+  position: fixed;
+  z-index: 9;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(480px, 90vw);
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--panel-line);
+  background: rgba(8, 18, 28, 0.96);
+  text-align: center;
+}
+
+.endcard h2 { margin: 0 0 8px; font-size: 24px; }
+.endcard p { margin: 0 0 16px; color: var(--ink-dim); }
+
+.noscript {
+  position: fixed;
+  z-index: 10;
+  top: 40%;
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .hud-objectives { display: none; }
+  .hud-log { width: 250px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meter-bar span { transition: none; }
+}
